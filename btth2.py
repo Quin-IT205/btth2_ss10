@@ -61,6 +61,27 @@ Nhập Lựa chọn:
                 else:
                     print('Lựa chọn không hợp lệ!')
                     continue
+         case "4":
+            if (len(Playlist) == 0):
+                print("Danh sách phát hiện đang trống!")
+                continue
+            print("--- SẮP XẾP VÀ TRÍCH XUẤT DANH SÁCH ---")
+            print("1. Sắp xếp danh sách phát theo bảng chữ cái A-Z")
+            print("2. Hiển thị 3 bài hát đầu tiên")
+            menu_sort = input("Nhập lựa chọn: ").strip()
+            match menu_sort:
+                case "1":
+                    Playlist.sort()
+                    print("Danh sách sau khi sắp xếp")
+                    for index, song in enumerate(Playlist, start=1):
+                        print(f"{index}. {song}")
+                    print()
+                case "2":
+                    print("3 bài hát đầu tiên")
+                    for index, song in enumerate(Playlist[:3], start=1):
+                        print(f"{index}. {song}")
+                case _:
+                    print("Lựa chọn không hợp lệ, vui lòng nhập số nguyên")
         case '5':
             print('Cảm ơn bạn đã sử dụng chương trình !')
         case _ :
